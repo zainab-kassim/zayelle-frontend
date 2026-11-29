@@ -28,6 +28,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: '6gx805zq79.ufs.sh',
       },
+      {
+        // product images from zayelle-photo-pipeline (S3 + CloudFront)
+        protocol: 'https',
+        hostname: 'd29i9zqohft1mn.cloudfront.net',
+      },
     ],
   },
   async rewrites() {
