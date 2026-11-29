@@ -4,6 +4,11 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Product media can include short clips (e.g. ".../name-video.mp4"); the pipeline
+// stores a poster frame next to each one as ".../name-video-large.webp".
+const isVideo = (src: string) => /\.(mp4|webm)(\?|$)/i.test(src);
+const posterFor = (src: string) => src.replace(/\.(mp4|webm)(\?.*)?$/i, "-large.webp");
+
 interface ProductImageViewerProps {
   images: string[];
   name: string;
@@ -54,14 +59,28 @@ export default function ProductImageViewer({ images, name }: ProductImageViewerP
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
             className="absolute inset-12 sm:inset-14 lg:inset-16"
           >
-            <Image
-              src={images[activeIndex]}
-              alt={`${name}, view ${activeIndex + 1}`}
-              fill
-              className="object-contain object-center"
-              sizes="(max-width: 1024px) 90vw, 45vw"
-              priority={activeIndex === 0}
-            />
+            {isVideo(images[activeIndex]) ? (
+              <video
+                src={images[activeIndex]}
+                poster={posterFor(images[activeIndex])}
+                aria-label={`${name}, video`}
+                className="absolute inset-0 w-full h-full object-contain object-center"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <Image
+                src={images[activeIndex]}
+                alt={`${name}, view ${activeIndex + 1}`}
+                fill
+                className="object-contain object-center"
+                sizes="(max-width: 1024px) 90vw, 45vw"
+                priority={activeIndex === 0}
+              />
+            )}
           </motion.div>
         </AnimatePresence>
 
@@ -106,19 +125,26 @@ export default function ProductImageViewer({ images, name }: ProductImageViewerP
             <button
               key={src + i}
               onClick={() => goTo(i)}
-              aria-label={`View image ${i + 1}`}
+              aria-label={isVideo(src) ? "Play video" : `View image ${i + 1}`}
               aria-current={activeIndex === i}
               className={`group relative w-36 h-36 sm:w-40 sm:h-40 flex-shrink-0 bg-surface rounded-xl overflow-hidden border-[0.5px] transition-colors duration-200 ${
                 activeIndex === i ? "border-muted" : "border-transparent hover:border-line"
               }`}
             >
               <Image
-                src={src}
+                src={isVideo(src) ? posterFor(src) : src}
                 alt=""
                 fill
                 className="object-contain object-center p-2"
                 sizes="160px"
               />
+              {isVideo(src) && (
+                <span className="absolute inset-0 flex items-center justify-center z-10" aria-hidden="true">
+                  <span className="w-9 h-9 rounded-full bg-paper/90 border border-line flex items-center justify-center text-ink">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </span>
+              )}
               {/* Unselected veil — makes the active thumbnail read as "on" */}
               {activeIndex !== i && (
                 <span className="absolute inset-0 bg-paper/55 transition-opacity duration-200 group-hover:bg-paper/25" aria-hidden="true" />
