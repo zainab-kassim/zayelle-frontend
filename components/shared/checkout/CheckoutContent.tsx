@@ -20,6 +20,7 @@ import { syncCurrencyToCountry } from "@/lib/currency";
 import { getCartItems } from "@/services/cart.service";
 import { InitializePaystackPayment, VerifyPaystackPayment, InitializeStripePayment, VerifyStripePayment, CancelStripeCheckout, CancelPaystackCheckout } from "@/services/payment.service";
 import Loader from "@/components/ui/Loader";
+import { DEFAULT_SHIP_DATE } from "@/lib/shipDates";
 
 const EMPTY_ADDRESS: Address = {
   customerName: "", phone: "", email: "",
@@ -511,7 +512,7 @@ export default function CheckoutContent() {
                     )}
                     {paymentStatus === "success" && (
                       <p className="font-sans text-red-600 text-[12px] sm:text-[13px] leading-relaxed mt-1">
-                        Pre-Order: all orders ship December 7.
+                        Pre-Order: the Rosette Fringe Skirt ships December 20; everything else ships {DEFAULT_SHIP_DATE}.
                       </p>
                     )}
                   </div>

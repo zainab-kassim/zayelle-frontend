@@ -7,6 +7,7 @@ import MeasurementsForm from "./MeasurementsForm";
 import { Product } from "@/types/product";
 import { Measurements } from "@/types/cart";
 import { requiredMeasurements } from "@/lib/measurements";
+import { shipDateFor } from "@/lib/shipDates";
 import { useCurrencyStore } from "@/store/currencyStore";
 import { formatPrice } from "@/lib/currency";
 import { slugifyCollectionName } from "@/lib/slugify";
@@ -69,7 +70,7 @@ export default function ProductInfo({
 
         {/* Pre-order notice */}
         <p className="font-sans text-red-600 text-[12px] sm:text-[13px] leading-relaxed mt-1">
-          Pre-Order: all orders ship December 7.
+          Pre-Order: ships {shipDateFor(product.slug)}.
         </p>
 
         {/* Shipping estimate */}
