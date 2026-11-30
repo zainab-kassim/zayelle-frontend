@@ -22,6 +22,7 @@ export default function Home() {
         collection="ember-collection"
         eyebrow="Back By Request"
         title="Zayelle Luxe Weave"
+        excludeSlug="zayelle-luxe-weave-1"
         mobileImageHeightClassName="h-[220px]"
       />
       <Newsletter />
