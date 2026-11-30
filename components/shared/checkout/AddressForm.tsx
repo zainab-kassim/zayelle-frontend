@@ -6,6 +6,8 @@ import { showToast } from "@/lib/toast";
 import { INPUT_CLASS, LABEL_CLASS } from "@/components/forms/auth/fieldStyles";
 import { useCurrencyStore } from "@/store/currencyStore";
 import { syncCurrencyToCountry } from "@/lib/currency";
+import { PlaceAddress } from "@/lib/placesAutocomplete";
+import StreetAddressInput from "@/components/shared/checkout/StreetAddressInput";
 
 interface AddressFormProps {
   values: Partial<Address>;
@@ -67,6 +69,19 @@ const REGIONS: Record<string, string[]> = {
     "Taraba", "Yobe", "Zamfara",
   ],
 };
+
+// Google's state names don't always match ours ("Lagos State", "Québec",
+// "Federal Capital Territory"), so compare loosely; "" means no match and
+// the user picks it from the dropdown themselves
+function matchRegion(country: string, province: string): string {
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+      .replace(/\s+state$/, "").trim();
+  const target = normalize(province) === "federal capital territory"
+    ? "fct abuja"
+    : normalize(province);
+  return (REGIONS[country] ?? []).find((r) => normalize(r) === target) ?? "";
+}
 
 export default function AddressForm({
   values, onChange, deferCurrencySync = false,
@@ -158,6 +173,20 @@ export default function AddressForm({
     setHighlightedIndex(-1);
   };
 
+  // fills every field from the picked suggestion; country first, since
+  // picking a country clears the province
+  const applyPlace = (address: PlaceAddress) => {
+    if (address.country && address.country !== values.country) {
+      selectCountry(address.country);
+    }
+    onChange("street", address.street);
+    if (address.apt) onChange("apt", address.apt);
+    if (address.city) onChange("city", address.city);
+    if (address.postalCode) onChange("postalCode", address.postalCode);
+    const province = matchRegion(address.country || values.country || "", address.province);
+    if (province) selectProvince(province);
+  };
+
   const handleProvinceKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (!provinceOpen) {
       if (e.key === "ArrowDown" || e.key === "Enter") openProvince();
@@ -205,8 +234,12 @@ export default function AddressForm({
 
       {/* Shipping section */}
       <div className="flex flex-col gap-3.5">
-        <Field label="Street Address" id="street" placeholder="123 Main Street, Apt 4B"
-          value={values.street ?? ""} onChange={(v) => onChange("street", v)} />
+        <StreetAddressInput
+          value={values.street ?? ""}
+          country={values.country}
+          onChange={(v) => onChange("street", v)}
+          onSelect={applyPlace}
+        />
 
         <div className="grid grid-cols-2 gap-3.5">
           <Field label="Apt (Optional)" id="apt"
