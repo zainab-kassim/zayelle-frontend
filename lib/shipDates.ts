@@ -1,4 +1,4 @@
-// pre-order ship dates. Anything not listed ships on the default date
+// pre-order ship dates, default for anything not listed
 const SHIP_DATE_BY_SLUG: Record<string, string> = {
   "zayelle-rosette-fringe-skirt": "December 20",
 };

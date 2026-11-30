@@ -7,7 +7,7 @@ interface SalePriceProps {
   className?: string;
 }
 
-// current price, plus the crossed-out pre-sale price and % off when on sale
+// price, with crossed-out price and % off when on sale
 export default function SalePrice({ price, compareAtPrice, currency, className = "" }: SalePriceProps) {
   const onSale = Boolean(compareAtPrice && compareAtPrice > price);
   if (!onSale) return <span className={className}>{formatPrice(price, currency)}</span>;

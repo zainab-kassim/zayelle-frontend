@@ -23,7 +23,7 @@ export default function StreetAddressInput({
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  // only search while the user is typing, not when a pick fills the field
+  // null after a pick, so picking doesn't trigger a new search
   const [query, setQuery] = useState<string | null>(null);
   const sessionToken = useRef(newSessionToken());
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export default function StreetAddressInput({
           setHighlightedIndex(-1);
           setOpen(results.length > 0);
         })
-        .catch(() => {}); // aborted by a newer keystroke, or offline
+        .catch(() => {}); // aborted or offline
     }, DEBOUNCE_MS);
     return () => {
       clearTimeout(timer);
@@ -126,7 +126,7 @@ export default function StreetAddressInput({
               role="option"
               aria-selected={idx === highlightedIndex}
               onMouseDown={(e) => {
-                e.preventDefault(); // keep focus so the click lands
+                e.preventDefault(); // keep input focus
                 select(s);
               }}
               onMouseEnter={() => setHighlightedIndex(idx)}
@@ -138,7 +138,7 @@ export default function StreetAddressInput({
               {s.secondaryText && <span className="ml-1.5">{s.secondaryText}</span>}
             </div>
           ))}
-          {/* attribution Google requires when showing Places results without a map */}
+          {/* required by Google */}
           <div className="px-4 py-1.5 border-t border-line font-sans text-[10px] text-muted text-right">
             Powered by Google
           </div>

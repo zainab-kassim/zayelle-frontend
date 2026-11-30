@@ -70,9 +70,7 @@ const REGIONS: Record<string, string[]> = {
   ],
 };
 
-// Google's state names don't always match ours ("Lagos State", "Québec",
-// "Federal Capital Territory"), so compare loosely; "" means no match and
-// the user picks it from the dropdown themselves
+// match Google's state name to our list, e.g. "Lagos State" -> "Lagos"
 function matchRegion(country: string, province: string): string {
   const normalize = (s: string) =>
     s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
@@ -173,8 +171,7 @@ export default function AddressForm({
     setHighlightedIndex(-1);
   };
 
-  // fills every field from the picked suggestion; country first, since
-  // picking a country clears the province
+  // set country first, it clears the province
   const applyPlace = (address: PlaceAddress) => {
     if (address.country && address.country !== values.country) {
       selectCountry(address.country);

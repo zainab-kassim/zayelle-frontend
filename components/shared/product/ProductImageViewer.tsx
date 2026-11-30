@@ -4,8 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Product media can include short clips (e.g. ".../name-video.mp4"); the pipeline
-// stores a poster frame next to each one as ".../name-video-large.webp".
+// videos use "<name>-large.webp" as their poster
 const isVideo = (src: string) => /\.(mp4|webm)(\?|$)/i.test(src);
 const posterFor = (src: string) => src.replace(/\.(mp4|webm)(\?.*)?$/i, "-large.webp");
 
@@ -57,7 +56,7 @@ export default function ProductImageViewer({ images, name }: ProductImageViewerP
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            // videos are portrait, so let them use the full height of the frame
+            // videos are portrait, use full height
             className={
               isVideo(images[activeIndex])
                 ? "absolute inset-3 sm:inset-4 flex items-center justify-center"

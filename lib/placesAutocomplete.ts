@@ -1,13 +1,11 @@
-// Google Places API (New), called straight from the browser. The key is a
-// public one locked to byzayelle.com via HTTP-referrer restrictions in Google
-// Cloud, so it's safe in NEXT_PUBLIC_*. Without it set, the street field just
-// behaves like a plain input.
+// Google Places address search. The key is restricted to byzayelle.com.
+// Without a key the street field is a plain input.
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_PLACES_KEY;
 const BASE = "https://places.googleapis.com/v1";
 
 export const placesEnabled = Boolean(API_KEY);
 
-// Google's region codes for the countries we ship to
+// Google region codes
 const COUNTRY_TO_REGION: Record<string, string> = {
   "Canada": "ca",
   "United States": "us",
@@ -30,11 +28,10 @@ export interface PlaceAddress {
   city: string;
   province: string;
   postalCode: string;
-  country: string; // one of our shipping countries, or "" if outside them
+  country: string; // "" if not a shipping country
 }
 
-// one token per typing session, shared by the autocomplete calls and the
-// details call that ends it, so Google bills the whole thing as one lookup
+// one token per search so Google bills it as one lookup
 export function newSessionToken() {
   return crypto.randomUUID();
 }
@@ -102,11 +99,10 @@ export async function fetchAddress(
     .join(" ");
 
   return {
-    // Nigerian addresses often come back with no street number/route, so
-    // fall back to the suggestion's own first line
+    // Nigerian addresses often have no street number or route
     street: street || get("premise")?.longText || suggestion.mainText,
     apt: get("subpremise")?.longText ?? "",
-    // UK uses postal_town; Nigeria sometimes only has the LGA (level 2)
+    // UK uses postal_town, Nigeria sometimes only has the LGA
     city:
       get("locality")?.longText ??
       get("postal_town")?.longText ??

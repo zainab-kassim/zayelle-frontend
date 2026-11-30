@@ -1,9 +1,6 @@
 import { Measurements } from "@/types/cart";
 
-// made-to-measure pieces and the measurements each one needs — keep in sync
-// with requiredMeasurements() in the backend's cart.controller.ts.
-// Floreal needs bust, waist, hip and length; skirts only sit on the waist and hips;
-// Luxe Weave is cut to length
+// measurements each product needs. Keep in sync with the backend cart.controller.ts
 const MEASUREMENTS_BY_SLUG: Record<string, (keyof Measurements)[]> = {
   "zayelle-rosette-fringe-skirt": ["waist", "hip"],
   "zayelle-luxe-weave": ["length"],

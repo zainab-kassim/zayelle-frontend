@@ -1,5 +1,5 @@
 export interface Measurements {
-  // which ones a piece needs depends on the product — see lib/measurements.ts
+  // see lib/measurements.ts
   bust?: number;
   waist?: number;
   hip?: number;
