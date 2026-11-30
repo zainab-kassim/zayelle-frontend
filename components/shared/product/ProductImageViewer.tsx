@@ -57,14 +57,19 @@ export default function ProductImageViewer({ images, name }: ProductImageViewerP
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="absolute inset-12 sm:inset-14 lg:inset-16"
+            // videos are portrait, so let them use the full height of the frame
+            className={
+              isVideo(images[activeIndex])
+                ? "absolute inset-3 sm:inset-4 flex items-center justify-center"
+                : "absolute inset-12 sm:inset-14 lg:inset-16"
+            }
           >
             {isVideo(images[activeIndex]) ? (
               <video
                 src={images[activeIndex]}
                 poster={posterFor(images[activeIndex])}
                 aria-label={`${name}, video`}
-                className="absolute inset-0 w-full h-full object-contain object-center"
+                className="h-full w-auto max-w-full rounded-xl object-cover"
                 autoPlay
                 muted
                 loop
