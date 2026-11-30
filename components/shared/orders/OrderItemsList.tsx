@@ -37,7 +37,10 @@ function ItemRow({ item, currency }: { item: OrderHistoryItem; currency: string 
         </p>
         {item.measurements && (
           <p className="font-sans text-muted/70 text-[11px] sm:text-[12px]">
-            {item.measurements.bust != null && <>Bust {item.measurements.bust}&Prime; &middot; </>}Waist {item.measurements.waist}&Prime; &middot; Hip {item.measurements.hip}&Prime;
+            {(Object.entries(item.measurements) as [string, number | undefined][])
+              .filter(([, value]) => value != null)
+              .map(([key, value]) => `${key[0].toUpperCase()}${key.slice(1)} ${value}\u2033`)
+              .join(" \u00b7 ")}
           </p>
         )}
       </div>

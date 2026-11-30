@@ -1,4 +1,5 @@
 import axiosInstance from '@/lib/axiosInstance';
+import { Measurements } from '@/types/cart';
 
 export interface CreateOrderPayload {
   cart_id: number;
@@ -69,7 +70,7 @@ export interface OrderHistoryItem {
   price: number;
   size: string;
   unit_price: number;
-  measurements?: { bust?: number; waist: number; hip: number } | null;
+  measurements?: Measurements | null;
 }
 
 export interface OrderHistoryOrder {

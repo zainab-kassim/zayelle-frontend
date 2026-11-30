@@ -13,6 +13,7 @@ const LABELS: Record<keyof Measurements, string> = {
   bust: "Bust",
   waist: "Waist",
   hip: "Hip",
+  length: "Length",
 };
 
 export default function MeasurementsForm({ values, onChange, fields }: MeasurementsFormProps) {
@@ -24,7 +25,7 @@ export default function MeasurementsForm({ values, onChange, fields }: Measureme
       <p className="font-sans text-muted/80 text-[11px] leading-relaxed -mt-1">
         This piece is made to measure — we need these to cut it to fit you.
       </p>
-      <div className={`grid gap-3 ${fields.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+      <div className={`grid gap-3 ${fields.length === 1 ? "grid-cols-1 max-w-[calc(50%-6px)]" : fields.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
         {fields.map((key) => (
           <div key={key} className="flex flex-col gap-1.5">
             <label htmlFor={`measurement-${key}`} className="font-sans text-muted text-[10px] uppercase tracking-[0.1em]">

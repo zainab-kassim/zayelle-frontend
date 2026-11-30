@@ -1,7 +1,9 @@
 export interface Measurements {
-  bust?: number; // not needed for skirts
-  waist: number;
-  hip: number;
+  // which ones a piece needs depends on the product — see lib/measurements.ts
+  bust?: number;
+  waist?: number;
+  hip?: number;
+  length?: number;
 }
 
 export interface AddToCartPayload {
