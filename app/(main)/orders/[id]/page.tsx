@@ -9,7 +9,7 @@ import * as Sentry from "@sentry/nextjs";
 import { getOrderDetails, OrderHistoryOrder } from "@/services/order.service";
 import { getOrderFilterStatus, formatOrderCode, formatOrderDate } from "@/lib/orderStatus";
 import OrderHeaderStats from "@/components/shared/orders/OrderHeaderStats";
-import OrderTracking, { TRACKING_STEP_COUNT } from "@/components/shared/orders/OrderTracking";
+import OrderTracking, { trackingStepsDone } from "@/components/shared/orders/OrderTracking";
 import PersonalInfoCard from "@/components/shared/orders/PersonalInfoCard";
 import OrderSummaryCard from "@/components/shared/orders/OrderSummaryCard";
 import OrderItemsList from "@/components/shared/orders/OrderItemsList";
@@ -102,8 +102,7 @@ export default function OrderDetailsPage() {
     order.country,
   ].filter(Boolean);
 
-  // no per-step timestamps yet, so this caps at "In Transit" (step 3)
-  const trackingCompletedCount = filterStatus === "cancelled" ? 1 : TRACKING_STEP_COUNT - 1;
+  const trackingCompletedCount = filterStatus === "cancelled" ? 1 : trackingStepsDone(order.tracking_status);
   const trackingColor = filterStatus === "cancelled" ? "#dc2626" : "#17171A";
 
   return (

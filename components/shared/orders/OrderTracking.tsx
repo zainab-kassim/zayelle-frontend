@@ -4,7 +4,10 @@ import { motion } from "framer-motion";
 
 const TRACKING_STEPS = ["Order Placed", "Packed", "In Transit", "Out for Delivery"];
 
-export const TRACKING_STEP_COUNT = TRACKING_STEPS.length;
+// steps done, from the order's tracking_status
+export function trackingStepsDone(trackingStatus?: string) {
+  return TRACKING_STEPS.indexOf(trackingStatus ?? "") + 1 || 1;
+}
 
 interface OrderTrackingProps {
   completedCount: number;

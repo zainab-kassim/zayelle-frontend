@@ -80,6 +80,8 @@ export interface OrderHistoryOrder {
   total_price: number;
   totalLocal: number;
   status: string;
+  // set by hand in Supabase
+  tracking_status?: string;
   customerName: string;
   customerPhonenumber: string;
   street_address: string;
