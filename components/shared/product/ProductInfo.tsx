@@ -6,6 +6,7 @@ import QuantitySelector from "../../ui/QuantitySelector";
 import MeasurementsForm from "./MeasurementsForm";
 import { Product } from "@/types/product";
 import { Measurements } from "@/types/cart";
+import { requiredMeasurements } from "@/lib/measurements";
 import { useCurrencyStore } from "@/store/currencyStore";
 import { formatPrice } from "@/lib/currency";
 import { slugifyCollectionName } from "@/lib/slugify";
@@ -30,8 +31,9 @@ export default function ProductInfo({
 }: ProductInfoProps) {
   const { currency } = useCurrencyStore();
   const displayPrice = product.size_prices?.[selectedSize] ?? product.price;
-  const isMadeToMeasure = product.collections?.slug === "floreal-collection";
-  const hasAllMeasurements = Boolean(measurements.bust && measurements.waist && measurements.hip);
+  const measurementFields = requiredMeasurements(product);
+  const isMadeToMeasure = measurementFields.length > 0;
+  const hasAllMeasurements = measurementFields.every((field) => Boolean(measurements[field]));
   const isSoldOut = product.quantity <= 0;
 
   return (
@@ -112,7 +114,7 @@ export default function ProductInfo({
 
       {/* Measurements — made-to-measure pieces only */}
       {isMadeToMeasure && !isSoldOut && (
-        <MeasurementsForm values={measurements} onChange={onMeasurementsChange} />
+        <MeasurementsForm values={measurements} onChange={onMeasurementsChange} fields={measurementFields} />
       )}
 
       {/* Quantity */}

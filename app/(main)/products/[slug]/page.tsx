@@ -8,6 +8,7 @@ import { getProductBySlug } from "@/services/product.service";
 import { addToCart } from "@/services/cart.service";
 import { Product } from "@/types/product";
 import { Measurements } from "@/types/cart";
+import { requiredMeasurements } from "@/lib/measurements";
 import ProductImageViewer from "@/components/shared/product/ProductImageViewer";
 import ProductInfo from "@/components/shared/product/ProductInfo";
 import FloralCollection from "@/components/shared/FlorealCollection";
@@ -54,8 +55,9 @@ export default function ProductSlugPage({ params }: PageProps) {
       return;
     }
     setIsAddingToCart(true);
-    const isMadeToMeasure = product.collections?.slug === "floreal-collection";
-    const hasAllMeasurements = Boolean(measurements.bust && measurements.waist && measurements.hip);
+    const measurementFields = requiredMeasurements(product);
+    const isMadeToMeasure = measurementFields.length > 0;
+    const hasAllMeasurements = measurementFields.every((field) => Boolean(measurements[field]));
     try {
       await addToCart({
         productid: (product.id),

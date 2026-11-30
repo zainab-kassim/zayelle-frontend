@@ -1,5 +1,5 @@
 export interface Measurements {
-  bust: number;
+  bust?: number; // not needed for skirts
   waist: number;
   hip: number;
 }

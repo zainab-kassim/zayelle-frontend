@@ -37,7 +37,7 @@ function ItemRow({ item, currency }: { item: OrderHistoryItem; currency: string 
         </p>
         {item.measurements && (
           <p className="font-sans text-muted/70 text-[11px] sm:text-[12px]">
-            Bust {item.measurements.bust}&Prime; &middot; Waist {item.measurements.waist}&Prime; &middot; Hip {item.measurements.hip}&Prime;
+            {item.measurements.bust != null && <>Bust {item.measurements.bust}&Prime; &middot; </>}Waist {item.measurements.waist}&Prime; &middot; Hip {item.measurements.hip}&Prime;
           </p>
         )}
       </div>
