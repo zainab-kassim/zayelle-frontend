@@ -1,17 +1,18 @@
 'use client';
 
 import { useCurrencyStore } from '@/store/currencyStore';
-import { formatPrice } from '@/lib/currency';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import AddToCartButtonPlusIcon from '@/components/shared/cart/AddToCartButtonPlusIcon';
 import SoldOutTag from '@/components/ui/SoldOutTag';
+import SalePrice from '@/components/ui/SalePrice';
 
 interface ProductCardProps {
     id: number;
     image: string[];
     name: string;
     price: number;
+    compareAtPrice?: number | null;
     slug: string;
     quantity?: number;
     imageHeightClassName?: string;
@@ -24,7 +25,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({
-    id, slug, image, name, price, quantity,
+    id, slug, image, name, price, compareAtPrice, quantity,
     imageHeightClassName = 'h-[190px] md:h-[330px]',
     imageWrapperClassName = 'relative pb-3 pt-6 z-0',
     imageInsetClassName = 'inset-6 sm:inset-8',
@@ -80,7 +81,7 @@ export default function ProductCard({
                     {name}
                 </div>
                 <div className={`font-sans font-normal text-ink ${priceClassName}`}>
-                    {formatPrice(price, currency)}
+                    <SalePrice price={price} compareAtPrice={compareAtPrice} currency={currency} />
                 </div>
             </div>
         </div>

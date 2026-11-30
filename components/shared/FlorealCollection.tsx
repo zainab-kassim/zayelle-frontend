@@ -102,6 +102,7 @@ export default function FloralCollection({ collection, eyebrow, title, mobileIma
                   image={product.image}
                   name={product.name}
                   price={product.price}
+                    compareAtPrice={product.compare_at_price}
                   quantity={product.quantity}
                   slug={product.slug}
                   showQuickAdd={showQuickAdd}
@@ -128,6 +129,7 @@ export default function FloralCollection({ collection, eyebrow, title, mobileIma
                     image={product.image}
                     name={product.name}
                     price={product.price}
+                    compareAtPrice={product.compare_at_price}
                     quantity={product.quantity}
                     slug={product.slug}
                     {...(desktopImageHeightClassName ? { imageHeightClassName: desktopImageHeightClassName } : {})}
@@ -159,6 +161,7 @@ export default function FloralCollection({ collection, eyebrow, title, mobileIma
                     image={product.image}
                     name={product.name}
                     price={product.price}
+                    compareAtPrice={product.compare_at_price}
                     quantity={product.quantity}
                     slug={product.slug}
                     {...(mobileImageHeightClassName ? { imageHeightClassName: mobileImageHeightClassName } : {})}

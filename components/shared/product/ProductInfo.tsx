@@ -8,8 +8,8 @@ import { Product } from "@/types/product";
 import { Measurements } from "@/types/cart";
 import { requiredMeasurements } from "@/lib/measurements";
 import { shipDateFor } from "@/lib/shipDates";
+import SalePrice from "@/components/ui/SalePrice";
 import { useCurrencyStore } from "@/store/currencyStore";
-import { formatPrice } from "@/lib/currency";
 import { slugifyCollectionName } from "@/lib/slugify";
 import Loader from "@/components/ui/Loader";
 
@@ -58,7 +58,7 @@ export default function ProductInfo({
 
         {/* Price */}
         <p className="font-sans text-muted text-[15px] sm:text-[16px] mt-0.5">
-          {formatPrice(displayPrice, currency)}
+          <SalePrice price={displayPrice} compareAtPrice={product.compare_at_price} currency={currency} />
         </p>
 
         {/* Sold out notice */}

@@ -42,6 +42,7 @@ export default function ProductGrid({
               image={product.image}
               name={product.name}
               price={product.price}
+                    compareAtPrice={product.compare_at_price}
               slug={product.slug}
               quantity={product.quantity}
               showQuickAdd={false}
