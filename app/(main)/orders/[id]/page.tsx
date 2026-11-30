@@ -10,6 +10,7 @@ import { getOrderDetails, OrderHistoryOrder } from "@/services/order.service";
 import { getOrderFilterStatus, formatOrderCode, formatOrderDate } from "@/lib/orderStatus";
 import OrderHeaderStats from "@/components/shared/orders/OrderHeaderStats";
 import OrderTracking, { trackingStepsDone } from "@/components/shared/orders/OrderTracking";
+import { orderShipDate } from "@/lib/shipDates";
 import PersonalInfoCard from "@/components/shared/orders/PersonalInfoCard";
 import OrderSummaryCard from "@/components/shared/orders/OrderSummaryCard";
 import OrderItemsList from "@/components/shared/orders/OrderItemsList";
@@ -92,9 +93,9 @@ export default function OrderDetailsPage() {
   const itemCount = order.order_items.length;
   const currency = order.currency;
   const placedDate = formatOrderDate(order.created_at);
-  const estimatedDeliveryDate = new Date(order.created_at);
-  estimatedDeliveryDate.setDate(estimatedDeliveryDate.getDate() + 14);
-  const estimatedDate = formatOrderDate(estimatedDeliveryDate);
+  const estimatedDate = formatOrderDate(
+    orderShipDate(order.order_items.map((item) => item.product_id?.slug ?? ""), order.created_at),
+  );
   const subtotal = order.order_items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const addressLines = [
     [order.street_address, order.apt_no].filter(Boolean).join(", "),
